@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=python:3.14-slim-bookworm
+ARG BASE_IMAGE=python:3.14-slim-trixie
 
 # Build stage: having a build stage means temp/cache files from the build aren't persisted in the final image
 FROM $BASE_IMAGE AS builder
@@ -11,7 +11,7 @@ ARG POETRY_VIRTUALENVS_IN_PROJECT=true
 RUN --mount=type=cache,target=$HOME/.cache/pip \
     python3 -m venv $POETRY_HOME && \
     $POETRY_HOME/bin/pip install poetry==2.*
-ARG PATH="$POETRY_HOME/bin:$PATH"
+ENV PATH="$POETRY_HOME/bin:$PATH"
 
 # Workdir in build image and deployment image must be equal for poetry generated shebangs to work
 WORKDIR /home/naturalness

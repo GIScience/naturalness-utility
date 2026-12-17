@@ -9,5 +9,6 @@ cache/
 .vscode/
 .coverage
 coverage.xml
+.gitlab-ci-local/
 
 playground.py
