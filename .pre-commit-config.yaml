@@ -1,4 +1,3 @@
-# See repositories to check each declared pre-commit hook
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -11,8 +10,8 @@ repos:
       # check other yaml files normally
       - id: check-yaml
         exclude: .gitlab-ci.yml
-
       - id: check-added-large-files
+        args: [ --enforce-all ]
       - id: detect-private-key
       - id: trailing-whitespace
   - repo: https://github.com/astral-sh/ruff-pre-commit
