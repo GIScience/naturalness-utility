@@ -7,6 +7,10 @@ and this project mostly adheres to [Semantic Versioning](https://semver.org/spec
 
 ## [Unreleased](https://gitlab.heigit.org/climate-action/utilities/naturalness-utility/-/compare/1.2.0...main)
 
+### Added
+
+- `CACHE_DIR` is now available to be set as an environment variable ([#53](https://gitlab.heigit.org/climate-action/utilities/naturalness-utility/-/work_items/53))
+
 ## [1.2.0](https://gitlab.heigit.org/climate-action/utilities/naturalness-utility/-/releases/1.2.0) - 2025-11-03
 
 ### Added

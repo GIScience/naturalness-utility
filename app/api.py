@@ -20,6 +20,7 @@ log = logging.getLogger(__name__)
 class Settings(BaseSettings):
     log_level: str = 'INFO'
     conf_path: Path = Path('conf')
+    cache_dir: Path = Path('./cache')
 
     sentinelhub_api_id: str
     sentinelhub_api_secret: str
@@ -73,7 +74,7 @@ async def configure_dependencies(app: FastAPI):
         api_secret=settings.sentinelhub_api_secret,
         pu_quota_per_minute=settings.sentinel_hub_pu_limit_per_minute,
         script_path=settings.conf_path / 'eval_scripts',
-        cache_dir=Path('./cache') / 'imagery',
+        cache_dir=settings.cache_dir / 'imagery',
     )
 
     log.info('Initialisation completed')
